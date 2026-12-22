@@ -9,6 +9,7 @@ const isBleedEnabled = () => {
   const value = String(process.env.BLEED || "").toLowerCase();
   return value === "1" || value === "true" || value === "yes";
 };
+const background = process.env.BACKGROUND || "transparent";
 
 const pageWidthMm = 210;
 const pageHeightMm = 297;
@@ -37,32 +38,32 @@ const buildPositions = () => {
   const { w: slotWidthMm, h: slotHeightMm } = cutLineMm;
 
   return Array(ItemsPerSheet)
-  .fill(0)
-  .map((_, i) => {
-    const row = Math.floor(i / columns);
-    const col = i % columns;
+    .fill(0)
+    .map((_, i) => {
+      const row = Math.floor(i / columns);
+      const col = i % columns;
 
-    const { x: centerXmm, y: centerYmm } = getSlotCenterMm({
-      row,
-      col,
-      slotWidthMm,
-      slotHeightMm,
-    });
+      const { x: centerXmm, y: centerYmm } = getSlotCenterMm({
+        row,
+        col,
+        slotWidthMm,
+        slotHeightMm,
+      });
 
-    const centerXpx = mmToPx(centerXmm);
-    const centerYpx = mmToPx(centerYmm);
+      const centerXpx = mmToPx(centerXmm);
+      const centerYpx = mmToPx(centerYmm);
 
-    const offsetX = Math.round(centerXpx - pageCenterX);
-    const offsetY = Math.round(centerYpx - pageCenterY);
+      const offsetX = Math.round(centerXpx - pageCenterX);
+      const offsetY = Math.round(centerYpx - pageCenterY);
 
-    return {
-      index: i,
-      gravity: "center",
-      x: formatOffset(offsetX),
-      y: formatOffset(offsetY),
-    };
-  })
-  .reduce((obj, e) => ({ ...obj, [e.index]: { gravity: e.gravity, x: e.x, y: e.y } }), {});
+      return {
+        index: i,
+        gravity: "center",
+        x: formatOffset(offsetX),
+        y: formatOffset(offsetY),
+      };
+    })
+    .reduce((obj, e) => ({ ...obj, [e.index]: { gravity: e.gravity, x: e.x, y: e.y } }), {});
 };
 
 const getTargetSizePx = (bleedEnabled) => {
@@ -75,7 +76,7 @@ const createAverage9File = (filename, files) => {
   const positions = buildPositions();
   const { w: targetWidthPx, h: targetHeightPx } = getTargetSizePx(bleedEnabled);
 
-  createNewCanvas(pageWidthPx, pageHeightPx, { background: "transparent" });
+  createNewCanvas(pageWidthPx, pageHeightPx, { background });
 
   files.forEach((file, i) => {
     addAndScaleLayer(file, {

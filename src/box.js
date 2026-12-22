@@ -1,8 +1,8 @@
 const fs = require("fs");
 
 const boxWidth = 120;
-const boxHeight = 120;
-const boxDepth = 51;
+const boxHeight = 140;
+const boxDepth = 45;
 
 const boxTopWidth = boxWidth;
 const boxTopHeight = boxHeight;
